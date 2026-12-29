@@ -11,7 +11,7 @@ Where this section and the older notes below disagree, this section is correct.
 - Docker Hub push, tag `16`: `aziznasri/nasrimohamedaziz_4ssa4_gestionprojets` and `aziznasri/nasrimohamedaziz_4ssa4_gestionprojets-frontend`.
 - Deploy and monitor, SonarQube analysis, Quality Gate **OK**.
 - Grafana crashed after that deployment (damaged image); downloading the image again fixed it. Grafana health is OK and Prometheus reaches the backend.
-- Source code: https://github.com/3abch9leu/Devops.git
+- Source code: https://github.com/3abch9leu/4SSA4_Nasri.git
 
 ### Builds after #16 (not a full pass)
 Code newer than a49f6cc (security fixes, Angular 22.3.4, download cache, retries) has not passed a full pipeline yet.
@@ -45,7 +45,7 @@ Jenkins job `devops-pipeline-short` uses `Jenkinsfile.short` and has only the re
 
 Verified on 23 December 2026: build #1 passed every stage in about 7 minutes (commit `99f6087`, 7 of 7 tests), and pushed `aziznasri/nasrimohamedaziz_4ssa4_gestionprojets:short-1`.
 
-Build #2 also passed every stage with Checkout taken directly from <https://github.com/3abch9leu/Devops.git> (commit `47655e6`, image tag `short-2`). This job no longer uses the local copy in the VM; the full pipeline job still does.
+Build #2 also passed every stage with Checkout taken directly from <https://github.com/3abch9leu/4SSA4_Nasri.git> (commit `47655e6`, image tag `short-2`). This job no longer uses the local copy in the VM; the full pipeline job still does.
 
 Automatic start: the job checks GitHub every 2 minutes (**Poll SCM**, `H/2 * * * *`) and builds after a new push. This is not a webhook: GitHub cannot reach the VM's private address.
 
